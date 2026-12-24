@@ -8,10 +8,10 @@ A small but complete reference for how a production .NET service is usually stru
 
 ```mermaid
 flowchart LR
-  Api[Api<br/>controllers, ProblemDetails,<br/>health, rate limiting] --> App[Application<br/>use-case handlers, ports, Result]
-  Infra[Infrastructure<br/>EF Core, SQL Server] --> App
-  App --> Dom[Domain<br/>entities, business rules]
-  Api -.composition root.-> Infra
+  Api["Api: controllers, ProblemDetails, health, rate limiting"] --> App["Application: use-case handlers, ports, Result"]
+  Infra["Infrastructure: EF Core, SQL Server"] --> App
+  App --> Dom["Domain: entities, business rules"]
+  Api -.->|composition root| Infra
 ```
 
 | Layer | Depends on | Responsibility |
