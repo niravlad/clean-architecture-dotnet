@@ -6,6 +6,10 @@ A small but complete reference for how a production .NET service is usually stru
 
 ## Architecture
 
+![Architecture diagram](docs/architecture.svg)
+
+<details><summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
   Api["Api: controllers, ProblemDetails, health, rate limiting"] --> App["Application: use-case handlers, ports, Result"]
@@ -13,6 +17,8 @@ flowchart LR
   App --> Dom["Domain: entities, business rules"]
   Api -.->|composition root| Infra
 ```
+
+</details>
 
 | Layer | Depends on | Responsibility |
 |-------|-----------|----------------|
